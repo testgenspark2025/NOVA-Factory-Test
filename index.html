@@ -65,6 +65,22 @@
       word-wrap: break-word;
       display: none;
     }
+    #datetime {
+      margin-top: 1rem;
+      padding: 0.6rem 0.8rem;
+      background: #fafbfd;
+      border: 1px solid #e3e6ee;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #555;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #datetime .label {
+      font-weight: 600;
+      color: #333;
+    }
   </style>
 </head>
 <body>
@@ -75,6 +91,10 @@
       <button type="submit">Submit</button>
     </form>
     <div id="output"></div>
+    <div id="datetime">
+      <span class="label">Current date &amp; time:</span>
+      <span id="datetime-value">--</span>
+    </div>
   </div>
 
   <script>
@@ -92,6 +112,13 @@
       output.textContent = 'here is the output ' + value;
       output.style.display = 'block';
     });
+
+    const datetimeValue = document.getElementById('datetime-value');
+    function updateDateTime() {
+      datetimeValue.textContent = new Date().toLocaleString();
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
   </script>
 </body>
 </html>
