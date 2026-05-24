@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echo App</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 1.5rem;
+      color: #222;
+    }
+    form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #d0d4dc;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #4a76ff;
+    }
+    button {
+      padding: 0.6rem 1rem;
+      border: none;
+      background: #4a76ff;
+      color: #fff;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #3a63e0; }
+    #output {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: #f0f3ff;
+      border-left: 4px solid #4a76ff;
+      border-radius: 6px;
+      color: #222;
+      min-height: 1.5rem;
+      word-wrap: break-word;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Echo App</h1>
+    <form id="echo-form">
+      <input type="text" id="user-input" placeholder="Type something..." autocomplete="off" />
+      <button type="submit">Submit</button>
+    </form>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('echo-form');
+    const input = document.getElementById('user-input');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = input.value.trim();
+      if (!value) {
+        output.style.display = 'none';
+        return;
+      }
+      output.textContent = 'here is the output ' + value;
+      output.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
